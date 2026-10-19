@@ -11,7 +11,7 @@ Every query filters by the server, and every per-player panel by the players you
 
 ## Many servers
 
-One exporter can scrape many servers, or you can run one per server. Either way each server gets its own `instance` label, and the “Server” variable switches between them. minecraft-exporter's README shows the scrape job for many servers.
+One exporter can scrape many servers, or you can run one per server. Either way each server gets its own `instance` label, and the “Server” variable switches between them. [minecraft-exporter's Prometheus page](https://github.com/MairwunNx/minecraft-exporter/wiki/Prometheus) shows the scrape job for many servers.
 
 ## Restart marks
 
