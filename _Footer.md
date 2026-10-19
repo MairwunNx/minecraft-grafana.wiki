@@ -1,0 +1,1 @@
+[minecraft-grafana on GitHub](https://github.com/MairwunNx/minecraft-grafana) · [grafana.com 25941](https://grafana.com/grafana/dashboards/25941) · [Related projects](https://github.com/MairwunNx/minecraft-grafana#related-projects)
