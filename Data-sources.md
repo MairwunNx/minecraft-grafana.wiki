@@ -9,7 +9,7 @@ Without the second one the dashboard still works: only those three tables stay e
 
 ## Prometheus with minecraft-exporter
 
-1. Run minecraft-exporter next to Prometheus. Its [README](https://github.com/MairwunNx/minecraft-exporter) shows the Docker service and the scrape job.
+1. Run minecraft-exporter next to Prometheus. Its wiki shows the [Docker service](https://github.com/MairwunNx/minecraft-exporter/wiki/Installation) and the [scrape job](https://github.com/MairwunNx/minecraft-exporter/wiki/Prometheus).
 2. Add Prometheus as a data source in Grafana, if it isn't there yet.
 3. Pick it in the dashboard's “Prometheus” variable.
 
