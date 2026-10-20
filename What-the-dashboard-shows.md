@@ -1,19 +1,19 @@
-The dashboard has twelve rows. The first ten open by default; JVM and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
+The dashboard has eleven rows. The first nine open by default; JVM and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
 
 A panel marked “Needs a WorldAPI token with …” stays empty until the exporter (or, for the tables, the Infinity data source) has a token with that permission. [Data sources](Data-sources) says which permission fills what.
 
 ## Server
 
-Headline numbers, one stat each:
+Headline numbers, one stat each, from the server to its players to its speed:
 
 - **Status:** whether the exporter reached WorldAPI on its last scrape.
+- **Version:** the server software; the tooltip's labels hold WorldAPI's version.
+- **Uptime.**
 - **Players online.**
+- **Players ever:** everyone who has joined at least once.
 - **TPS** over the last minute; 20 is full speed.
 - **Tick time p95:** 95% of recent ticks took less. Past 50 ms the server falls behind.
 - **Heap:** the Java heap in use, of its maximum.
-- **Uptime.**
-- **Version:** the server software; the tooltip's labels hold WorldAPI's version.
-- **Players ever:** everyone who has joined at least once.
 
 ## Performance
 
@@ -35,9 +35,11 @@ The machine under the server, as WorldAPI sees it. Needs `system:read`.
 ## Worlds
 
 - **Loaded chunks**, **Entities**, and **Block entities** per world. Hoppers in bulk cost ticks.
-- **Most common entities** across every world, now. One type piling up usually means a farm or a lag source.
-- **Weather:** clear, rain, or a thunderstorm, in each world that has weather.
+- **Most common entities** across every world, now, as a ranked table. One type piling up usually means a farm or a lag source.
+- **Weather:** clear, rain, or a thunderstorm over time, in each world that has weather; the legend names the colors.
 - **Day:** days the overworld has lived.
+- **Time of day** in the overworld: morning, afternoon, sunset, night, or sunrise.
+- **Weather now** in the overworld.
 
 ## Lag sources
 
@@ -51,41 +53,33 @@ What crowds each world's loaded chunks. Needs `server:read`.
 ## Players
 
 - **Players online** and each one's **Ping**.
-- **Online now:** world, game mode, health, food, level, ping, and idle time. Coordinates show with `players:private`, or when WorldAPI shows them to everyone.
-- **Played in this period:** time each player spent online within the dashboard's time range.
-- **Every player:** lifetime statistics from the game's own counters: played, last seen, first joined, advancements, deaths, mobs, blocks mined, diamonds, distance traveled, and experience gained. Click a header to sort.
+- **Online now:** world, game mode, coordinates, health and food with a bar each, level, ping, idle time, time played in the range and in all, deaths, and advancements. Coordinates show with `players:private`, or when WorldAPI shows them to everyone.
+- **Every player:** lifetime statistics from the game's own counters: played, last seen, first joined, advancements, deaths, mobs and players killed, hearts lost, blocks mined, diamonds, items crafted, distance traveled, trades, and experience gained. Click a header to sort.
 
 ## Activity
 
 Counted from WorldAPI's event history since the exporter started, and from the game's statistics. Each bar counts its slice of time.
 
 - **Joins, deaths, advancements.**
-- **Deaths by cause** within the time range, with the killer next to the cause when there was one.
+- **Played in this period:** time each player spent online within the dashboard's time range, as a ranked table.
 - **Mobs killed**, **Blocks mined**, and **Distance traveled**, by player.
-- **Other plugins' events:** what other plugins share through WorldAPI, like Mo’Bosses' boss kills and level-ups.
+- **Deaths by cause** within the time range, with the killer next to the cause when there was one.
 - **Chat by player:** messages each player sent. Needs `chat:read`.
+- **Other plugins' events:** what other plugins share through WorldAPI.
 - **New players:** first-time joins.
 
-## Plugins
+## Plugins and console
 
-- **Bosses alive:** Mo’Bosses bosses in the world now.
-- **Bans**, **Operators**, and **Whitelisted.** Need `players:moderate`.
 - **Plugins:** every plugin with its version and state. Needs `server:read`.
-- **Bosses by class:** Mo’Bosses bosses spawned (up) and killed (down).
-
-## Console
-
-The server's console, counted by the exporter. Needs `logs:read`.
-
-- **Console lines** by level.
-- **Warnings and errors by source:** a plugin, Minecraft, or a library.
+- **Console lines** by level. Needs `logs:read`.
+- **Warnings and errors by source:** a plugin, Minecraft, or a library, by the last part of its name. Needs `logs:read`.
 
 ## Chat and events
 
 Three tables read straight from WorldAPI through the Infinity data source, newest first, up to 200 rows each:
 
 - **Chat** within the time range. Needs `chat:read`, and `events.chat: true` in WorldAPI's config.
-- **Events** within the time range: joins, leaves, kicks, deaths, advancements, skipped nights, boss kills, and finished raids.
+- **Events** within the time range: joins, leaves, kicks, deaths, advancements, skipped nights, the Ender Dragon or the Wither killed, and finished raids.
 - **Console warnings and errors** since the server started. Needs `logs:read`.
 
 ## JVM

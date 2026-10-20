@@ -21,10 +21,9 @@ The exporter reads what WorldAPI shows to every visitor. Give it a WorldAPI toke
 | `server:read` | Lag sources, the plugin list |
 | `players:private` | Coordinates in “Online now” |
 | `chat:read` | Chat by player |
-| `logs:read` | Console |
-| `players:moderate` | Bans, Operators, Whitelisted |
+| `logs:read` | The console panels |
 
-`players:moderate` also bans and kicks, so leave it out unless you need those three counts. The “What the token can read” table in the Exporter row shows which endpoints the token opens.
+No panel needs `players:moderate`, which also bans and kicks: leave it out. The “What the token can read” table in the Exporter row shows which endpoints the token opens.
 
 ## Infinity with WorldAPI
 

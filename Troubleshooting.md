@@ -7,7 +7,7 @@
 
 ## Some rows stay empty
 
-The Host, Lag sources, Plugins, and Console rows need a WorldAPI token behind the exporter, each with its own permission. Unfold the Exporter row: “What the token can read” shows which endpoints stay closed. [Data sources](Data-sources) lists which permission fills what.
+The Host, Lag sources, and Plugins and console rows need a WorldAPI token behind the exporter, each with its own permission. Unfold the Exporter row: “What the token can read” shows which endpoints stay closed. [Data sources](Data-sources) lists which permission fills what.
 
 ## The bar charts are empty but the stats work
 

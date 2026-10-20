@@ -4,7 +4,7 @@
 |---|---|
 | `dashboard.json` | The dashboard |
 | `scripts/check.py` | What CI checks on every push |
-| `media/dashboard.png` | The screenshot in both READMEs and on grafana.com |
+| `media/*.png` | The screenshots in both READMEs and on grafana.com, one per group of rows |
 
 ## Rules that keep it working
 
@@ -35,7 +35,7 @@ Panel titles and descriptions are English, with curly quotes and no hyphen as a 
 
 ## Screenshot and changelog
 
-- When the look changes, refresh `media/dashboard.png`: 1600 px wide, real data, the last 24 hours.
+- When the look changes, refresh the screenshots in `media/`: 1600 px wide, the last 24 hours, one per group of rows. Take them on the made-up server in minecraft-exporter's `examples/mock/`, so every panel draws something: copy `dashboard.json` to `examples/grafana/dashboards/minecraft.json`, run `docker compose up -d` in `examples/mock/`, and open `http://localhost:3300`.
 - After a change, add a line to `CHANGELOG.md` in the same push: under the topmost “## X.Y.Z” section while that version isn't released (`gh release view vX.Y.Z` fails), or under a new section with the next version.
 - Commits are short imperative English lines, one logical change each: “Show deaths by killer”.
 
