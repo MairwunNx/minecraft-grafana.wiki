@@ -3,9 +3,9 @@ The dashboard reads two data sources, each through a variable at the top:
 | Variable | Data source | What it feeds |
 |---|---|---|
 | Prometheus | Prometheus scraping minecraft-exporter | Every graph, stat, and bar chart |
-| WorldAPI | Infinity, pointed at WorldAPI | The “Chat”, “Events”, and “Console warnings and errors” tables, and the Mo’Bosses row |
+| WorldAPI | Infinity, pointed at WorldAPI | The “Chat”, “Events”, and “Console warnings and errors” tables |
 
-Without the second one the dashboard still works: only those tables and the Mo’Bosses row stay empty. Every Infinity query only reads (`GET`), so a read-only token is all it needs.
+Without the second one the dashboard still works: only those three tables stay empty. Every Infinity query only reads (`GET`), so a read-only token is all it needs.
 
 ## Prometheus with minecraft-exporter
 
