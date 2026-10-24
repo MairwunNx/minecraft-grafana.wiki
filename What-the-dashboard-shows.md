@@ -1,4 +1,4 @@
-The dashboard has eleven rows. The first nine open by default; JVM and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
+The dashboard has twelve rows. The first nine open by default; Mo’Bosses, JVM, and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
 
 A panel marked “Needs a WorldAPI token with …” stays empty until the exporter (or, for the tables, the Infinity data source) has a token with that permission. [Data sources](Data-sources) says which permission fills what.
 
@@ -82,6 +82,14 @@ Three tables read straight from WorldAPI through the Infinity data source, newes
 - **Events** within the time range: joins, leaves, kicks, deaths, advancements, skipped nights, the Ender Dragon or the Wither killed, and finished raids.
 - **Console warnings and errors** since the server started. Needs `logs:read`.
 
+## Mo’Bosses
+
+Folded. Read from WorldAPI through the Infinity data source, at `/extensions/mobosses`. It needs the [Mo’Bosses](https://github.com/MairwunNx/mobosses) plugin, 2.9.0 or newer with WorldAPI 4.0; on a server without it, these panels show an error.
+
+- **Bosses:** alive now, and spawned and killed since the plugin first ran.
+- **Bosses by type and class:** how many of each spawned and how many players killed.
+- **Hunters:** the 50 best players by Mo’Bosses level, with bosses killed and experience.
+
 ## JVM
 
 Folded. Memory pools, non-heap memory, collections per minute by collector, threads, and direct and mapped buffers.
@@ -91,7 +99,7 @@ Folded. Memory pools, non-heap memory, collections per minute by collector, thre
 Folded.
 
 - **Scrape time:** how long the exporter took to read WorldAPI.
-- **Failed requests** by endpoint: timeouts, errors, a server that's down. Missing permissions don't count here.
+- **Failed requests** by endpoint, in five-minute bars: timeouts, errors, a server that's down. Missing permissions don't count here.
 - **What the token can read:** each WorldAPI endpoint the exporter uses, and whether its token may read it.
 
 Next: [Variables](Variables)
