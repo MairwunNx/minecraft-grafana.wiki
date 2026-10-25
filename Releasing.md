@@ -22,7 +22,7 @@ grafana.com has no API for new revisions, so each release goes up on the website
 
 1. Download `minecraft.json` from the new GitHub release.
 2. Sign in to grafana.com and open [grafana.com/grafana/dashboards/25941](https://grafana.com/grafana/dashboards/25941/).
-3. Switch to the **Revisions** tab and press **Upload revision**. Pick `minecraft.json`.
+3. Switch to the **Revisions** tab and press **Upload revision**. Pick `minecraft.json`. The revision's description stays empty: grafana.com reads it from a v1 dashboard's top level, and the v2 file keeps it in `spec`.
 4. When the README or the screenshot changed, open `https://grafana.com/orgs/mairwunnx/dashboards/25941/edit` and update them. The README there is a shorter take on the repository's README, with the warning about keeping the dashboard private.
 5. Check what stuck: `curl https://grafana.com/api/dashboards/25941` shows the newest revision and the README.
 
