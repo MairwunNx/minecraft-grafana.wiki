@@ -1,19 +1,26 @@
-The dashboard has eleven rows. The first nine open by default; JVM and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
+The dashboard has twelve rows, and shows the ones that fit what it looks at. A server shows every row but “Your world”; a singleplayer world (`side="integrated"` from minecraft-exporter 3.1.0) shows “Your world” instead of Players, Plugins and console, and Chat and events. JVM and Exporter stay folded until you click them. Grafana draws a small spinner where a hidden row would be. Every panel with a description shows it under the ⓘ next to its title.
 
 A panel marked “Needs a WorldAPI token with …” stays empty until the exporter (or, for the tables, the Infinity data source) has a token with that permission. [Data sources](Data-sources) says which permission fills what.
 
 ## Server
 
-Headline numbers, one stat each, from the server to its players to its speed:
+Headline numbers, one stat each:
 
-- **Status:** whether the exporter reached WorldAPI on its last scrape.
-- **Version:** the server software; the tooltip's labels hold WorldAPI's version.
+- **Status:** up, down, or paused: whether the exporter reached WorldAPI on its last scrape, and whether a singleplayer game sits in its menu.
+- **Version:** the server software, Paper with its build, Fabric, or NeoForge; the tooltip's labels hold WorldAPI's version, platform, and side.
 - **Uptime.**
-- **Players online.**
-- **Players ever:** everyone who has joined at least once.
 - **TPS** over the last minute; 20 is full speed.
 - **Tick time p95:** 95% of recent ticks took less. Past 50 ms the server falls behind.
 - **Heap:** the Java heap in use, of its maximum.
+
+## Your world
+
+For a singleplayer world only:
+
+- **Game:** playing or paused. A paused world doesn't tick, so TPS stops too.
+- **Play time**, **Level**, **Deaths**, **Diamonds mined**, and **Advancements** of the players you pick: you, and LAN friends if any.
+- **Health and food** over time.
+- **Mods** in the game with their versions. Needs `server:read`.
 
 ## Performance
 
@@ -52,7 +59,10 @@ What crowds each world's loaded chunks. Needs `server:read`.
 
 ## Players
 
-- **Players online** and each one's **Ping**.
+For servers only.
+
+- **Players online** now, and **Players ever**: everyone who has joined at least once.
+- **Online over time**, with the player limit, and each one's **Ping**.
 - **Online now:** world, game mode, coordinates, health and food with a bar each, level, ping, idle time, time played in the range and in all, deaths, and advancements. Coordinates show with `players:private`, or when WorldAPI shows them to everyone.
 - **Every player:** lifetime statistics from the game's own counters: played, last seen, first joined, advancements, deaths, mobs and players killed, hearts lost, blocks mined, diamonds, items crafted, distance traveled, trades, and experience gained. Click a header to sort.
 
@@ -70,13 +80,15 @@ Counted from WorldAPI's event history since the exporter started, and from the g
 
 ## Plugins and console
 
-- **Plugins:** every plugin with its version and state. Needs `server:read`.
+For servers only.
+
+- **Plugins and mods:** every plugin, or every mod on Fabric and NeoForge, with its kind, version, and state. Needs `server:read`.
 - **Console lines** by level. Needs `logs:read`.
 - **Warnings and errors by source:** a plugin, Minecraft, or a library, by the last part of its name. Needs `logs:read`.
 
 ## Chat and events
 
-Three tables read straight from WorldAPI through the Infinity data source, newest first, up to 200 rows each:
+For servers only. Three tables read straight from WorldAPI through the Infinity data source, newest first, up to 200 rows each:
 
 - **Chat** within the time range. Needs `chat:read`, and `events.chat: true` in WorldAPI's config.
 - **Events** within the time range: joins, leaves, kicks, deaths, advancements, skipped nights, the Ender Dragon or the Wither killed, and finished raids.

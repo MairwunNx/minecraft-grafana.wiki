@@ -9,6 +9,8 @@ Four variables sit at the top of the dashboard. Change one, and every panel foll
 
 Every query filters by the server, and every per-player panel by the players you pick too.
 
+Two more stay hidden: **multiplayer** and **singleplayer**. Each holds the server's name when `minecraft_info`'s `side` says it's a server or a singleplayer world, and nothing otherwise. Rows repeat over them, so a row over an empty one disappears: Players, Plugins and console, and Chat and events repeat over `multiplayer`, “Your world” over `singleplayer`. An exporter before 3.1.0 has no `side`, so its servers count as servers.
+
 ## Many servers
 
 One exporter can scrape many servers, or you can run one per server. Either way each server gets its own `instance` label, and the “Server” variable switches between them. [minecraft-exporter's Prometheus page](https://github.com/MairwunNx/minecraft-exporter/wiki/Prometheus) shows the scrape job for many servers.
