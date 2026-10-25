@@ -1,3 +1,7 @@
+## Grafana 12 or older won't import it
+
+From 1.5.1 the dashboard is a v2 dashboard, which needs Grafana 13. Upgrade Grafana, or import [1.4.1](https://github.com/MairwunNx/minecraft-grafana/releases/tag/v1.4.1), the last release for Grafana 11 and 12. It shows a server well but has no row for a singleplayer world.
+
 ## Every panel says “No data”
 
 1. Check that the “Prometheus” variable points at the Prometheus that scrapes minecraft-exporter.

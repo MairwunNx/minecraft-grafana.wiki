@@ -9,7 +9,7 @@ Four variables sit at the top of the dashboard. Change one, and every panel foll
 
 Every query filters by the server, and every per-player panel by the players you pick too.
 
-Two more stay hidden: **multiplayer** and **singleplayer**. Each holds the server's name when `minecraft_info`'s `side` says it's a server or a singleplayer world, and nothing otherwise. Rows repeat over them, so a row over an empty one disappears: Players, Plugins and console, and Chat and events repeat over `multiplayer`, “Your world” over `singleplayer`. An exporter before 3.1.0 has no `side`, so its servers count as servers.
+One more stays hidden: **side**, from `minecraft_info`'s `side` label. It reads `integrated` for a singleplayer world and `dedicated` for a server. Rows show by a condition on it: “Your world” when it's `integrated`, and Players, Plugins and console, and Chat and events when it isn't. An exporter before 3.1.0 has no `side`, so its servers count as servers.
 
 ## Many servers
 

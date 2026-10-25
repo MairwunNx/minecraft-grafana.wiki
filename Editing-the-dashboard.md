@@ -10,6 +10,7 @@
 
 - **The uid stays `minecraft-worldapi`.** Links, the READMEs, grafana.com, and Moonlands point at `/d/minecraft-worldapi`.
 - **The title stays “Minecraft server (minecraft-exporter)”**, as on grafana.com. Imports match it, and Grafana refuses two dashboards with one title in a folder.
+- **The file stays a v2 dashboard** (`apiVersion: dashboard.grafana.app/v2`), which needs Grafana 13. Only v2 rows hide by a condition: “Your world” and the server's rows show by the hidden `side` variable. Don't hide a row by repeating it: over an empty variable Grafana still draws it once.
 - **Data sources come only from the variables:** `${datasource}` for Prometheus, `${worldapi}` for Infinity. `${DS_…}` inputs work on import but not in a provisioned file.
 - **Every query filters by `instance="$instance"`**, and per-player ones by `player=~"$player"` too.
 - **Only `minecraft_` metrics that minecraft-exporter documents.** A new metric lands in the exporter first, and the dashboard's release follows the exporter's.
@@ -22,7 +23,7 @@ Panel titles and descriptions are English, with curly quotes and no hyphen as a 
 ## Edit and check
 
 1. Change `dashboard.json` by hand, or in Grafana's editor (see below).
-2. Run `python3 -I scripts/check.py`. It checks the uid, unique panel ids, the grid, data sources through variables, and `minecraft_` metrics only.
+2. Run `python3 -I scripts/check.py`. It checks for a v2 file, the uid and title, unique panel ids, the grid, data sources through variables, and `minecraft_` metrics only.
 3. Start minecraft-exporter's [`examples/`](https://github.com/MairwunNx/minecraft-exporter/tree/master/examples) stack against a real WorldAPI, like `WORLDAPI_URL=https://minecraft.mairwunnx.com/worldapi/api/v1` (read-only). A `WORLDAPI_TOKEN` fills the chat table.
 4. Copy `dashboard.json` to the exporter's `examples/grafana/dashboards/minecraft.json`. Grafana reloads it within seconds.
 5. Open `http://localhost:3000` and look: every panel shows data, nothing overlaps, the tables have all their columns. Fresh Prometheus data needs half an hour before the bar charts fill.
@@ -30,8 +31,8 @@ Panel titles and descriptions are English, with curly quotes and no hyphen as a 
 ## Editing in Grafana's editor
 
 1. Save the panel in Grafana.
-2. Open **Export → Export as JSON**, with “Export for sharing externally” off. That option adds `${DS_…}` inputs, which provisioning can't fill.
-3. Replace `dashboard.json` with the export, and run `scripts/check.py` again.
+2. Open **Export → Export as JSON**, with “Share dashboard with another instance” off. That option adds `${DS_…}` inputs, which provisioning can't fill.
+3. Replace `dashboard.json` with the export and trim its `metadata` to `name`: the namespace, uid, and resourceVersion belong to your Grafana. Run `scripts/check.py` again.
 
 ## Screenshot and changelog
 

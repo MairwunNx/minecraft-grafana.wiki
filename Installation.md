@@ -1,6 +1,6 @@
 The dashboard needs three things around it:
 
-- **Grafana 11** or newer.
+- **Grafana 13** or newer. The dashboard is a v2 dashboard, which hides the rows a server or a singleplayer world doesn't need.
 - **Prometheus** scraping [minecraft-exporter](https://github.com/MairwunNx/minecraft-exporter), which reads a Paper server through [WorldAPI](https://github.com/MairwunNx/minecraft-worldapi).
 - **The Infinity plugin** for Grafana, only for the chat, event, and console tables. [Data sources](Data-sources) sets it up.
 

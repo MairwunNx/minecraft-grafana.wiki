@@ -1,4 +1,4 @@
-The dashboard has twelve rows, and shows the ones that fit what it looks at. A server shows every row but “Your world”; a singleplayer world (`side="integrated"` from minecraft-exporter 3.1.0) shows “Your world” instead of Players, Plugins and console, and Chat and events. JVM and Exporter stay folded until you click them. Grafana draws a small spinner where a hidden row would be. Every panel with a description shows it under the ⓘ next to its title.
+The dashboard has twelve rows, and shows the ones that fit what it looks at. A server shows every row but “Your world”; a singleplayer world (`side="integrated"` from minecraft-exporter 3.1.0) shows “Your world” instead of Players, Plugins and console, and Chat and events. JVM and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
 
 A panel marked “Needs a WorldAPI token with …” stays empty until the exporter (or, for the tables, the Infinity data source) has a token with that permission. [Data sources](Data-sources) says which permission fills what.
 
