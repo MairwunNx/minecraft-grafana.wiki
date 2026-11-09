@@ -40,7 +40,7 @@ The three tables ask WorldAPI directly, from Grafana's server, so the token neve
          scopes: [viewer, "logs:read", "system:read"]
    ```
 
-   `viewer` holds `events:read` for the event table and `chat:read` for the chat; `logs:read` opens the console table. The exporter can use the same token. Restart the server, or run `/worldapi reload`.
+   `viewer` holds `events:read` for the event table and `chat:read` for the chat. `logs:read` opens the console table. The exporter can use the same token. Restart the server, or run `/worldapi reload`.
 3. In Grafana, add an **Infinity** data source:
    - **URL:** your WorldAPI with `/api/v1`, like `http://minecraft:8110/api/v1`. The tables ask `/events` and `/server/logs` under it.
    - **Authentication:** “Bearer token”, with the token from step 2.

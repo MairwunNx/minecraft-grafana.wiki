@@ -1,4 +1,4 @@
-The dashboard has twelve rows, and shows the ones that fit what it looks at. A server shows every row but “Your world”; a singleplayer world (`side="integrated"` from minecraft-exporter 3.1.0) shows “Your world” instead of Players, Plugins and console, and Chat and events. JVM and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
+The dashboard has twelve rows, and shows the ones that fit what it looks at. A server shows every row but “Your world”. A singleplayer world (`side="integrated"` from minecraft-exporter 3.1.0) shows “Your world” instead of Players, Plugins and console, and Chat and events. JVM and Exporter stay folded until you click them. Every panel with a description shows it under the ⓘ next to its title.
 
 A panel marked “Needs a WorldAPI token with …” stays empty until the exporter (or, for the tables, the Infinity data source) has a token with that permission. [Data sources](Data-sources) says which permission fills what.
 
@@ -7,9 +7,9 @@ A panel marked “Needs a WorldAPI token with …” stays empty until the expor
 Headline numbers, one stat each:
 
 - **Status:** up, down, or paused: whether the exporter reached WorldAPI on its last scrape, and whether a singleplayer game sits in its menu.
-- **Version:** the server software, Paper with its build, Fabric, or NeoForge; the tooltip's labels hold WorldAPI's version, platform, and side.
+- **Version:** the server software, Paper with its build, Fabric, or NeoForge. The tooltip's labels hold WorldAPI's version, platform, and side.
 - **Uptime.**
-- **TPS** over the last minute; 20 is full speed.
+- **TPS** over the last minute: 20 is full speed.
 - **Tick time p95:** 95% of recent ticks took less. Past 50 ms the server falls behind.
 - **Heap:** the Java heap in use, of its maximum.
 
@@ -28,7 +28,7 @@ For a singleplayer world only:
 - **Tick time:** the median, the slow ticks, and the slowest, against a red line at 50 ms. Above it the server can't keep 20 TPS.
 - **Java heap.**
 - **CPU** across every core: the server's process and the whole machine.
-- **Garbage collection:** the share of time each collector spends collecting. A few percent is normal; long pauses show up as tick spikes.
+- **Garbage collection:** the share of time each collector spends collecting. A few percent is normal. Long pauses show up as tick spikes.
 
 ## Host
 
@@ -43,7 +43,7 @@ The machine under the server, as WorldAPI sees it. Needs `system:read`.
 
 - **Loaded chunks**, **Entities**, and **Block entities** per world. Hoppers in bulk cost ticks.
 - **Most common entities** across every world, now, as a ranked table. One type piling up usually means a farm or a lag source.
-- **Weather:** clear, rain, or a thunderstorm over time, in each world that has weather; the legend names the colors.
+- **Weather:** clear, rain, or a thunderstorm over time, in each world that has weather. The legend names the colors.
 - **Day:** days the overworld has lived.
 - **Time of day** in the overworld: morning, afternoon, sunset, night, or sunrise.
 - **Weather now** in the overworld.

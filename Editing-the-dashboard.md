@@ -14,7 +14,7 @@
 - **Data sources come only from the variables:** `${datasource}` for Prometheus, `${worldapi}` for Infinity. `${DS_…}` inputs work on import but not in a provisioned file.
 - **Every query filters by `instance="$instance"`**, and per-player ones by `player=~"$player"` too.
 - **Only `minecraft_` metrics that minecraft-exporter documents.** A new metric lands in the exporter first, and the dashboard's release follows the exporter's.
-- **Counters that start with the exporter** (events, deaths by cause) lose their first event under `increase()`. The exporter seeds what it can at zero; “Deaths by cause” subtracts the value at the start of the range instead.
+- **Counters that start with the exporter** (events, deaths by cause) lose their first event under `increase()`. The exporter seeds what it can at zero. “Deaths by cause” subtracts the value at the start of the range instead.
 - **A panel that needs a WorldAPI permission says so** in its description, as “Needs a WorldAPI token with logs:read.”
 - **Panels follow the same look:** stats for headline numbers, one axis per graph, status colors only for thresholds, thin lines.
 
