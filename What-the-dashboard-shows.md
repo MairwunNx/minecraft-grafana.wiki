@@ -6,11 +6,11 @@ A panel marked “Needs a WorldAPI token with …” stays empty until the expor
 
 Headline numbers, one stat each:
 
-- **Status:** up, down, or paused: whether the exporter reached WorldAPI on its last scrape, and whether a singleplayer game sits in its menu.
-- **Version:** the server software, Paper with its build, Fabric, or NeoForge. The tooltip's labels hold WorldAPI's version, platform, and side.
+- **Status:** up, down, paused, or frozen. Up when the exporter reached WorldAPI on its last scrape, down when it didn't or Prometheus has nothing fresh from it. Paused: a singleplayer game sits in its menu. Frozen: `/tick freeze` stopped the ticks.
+- **Version:** the server software, Paper with its build, Fabric, or NeoForge.
 - **Uptime.**
-- **TPS** over the last minute: 20 is full speed.
-- **Tick time p95:** 95% of recent ticks took less. Past 50 ms the server falls behind.
+- **TPS** over the last minute. Full speed is 20, unless `/tick rate` changed it: the tile turns orange below 90% of the target and red below 75%.
+- **Tick time p95:** 95% of recent ticks took less. Past the tick budget, 50 ms at 20 TPS, the server falls behind.
 - **Heap:** the Java heap in use, of its maximum.
 
 ## Your world
@@ -24,8 +24,8 @@ For a singleplayer world only:
 
 ## Performance
 
-- **TPS** over one, five, and fifteen minutes.
-- **Tick time:** the median, the slow ticks, and the slowest, against a red line at 50 ms. Above it the server can't keep 20 TPS.
+- **TPS** over one, five, and fifteen minutes, against the rate the server aims for (dashed).
+- **Tick time:** the median, the slow ticks, and the slowest, against the tick budget (dashed): 50 ms at 20 TPS. Above it the server can't keep up.
 - **Java heap.**
 - **CPU** across every core: the server's process and the whole machine.
 - **Garbage collection:** the share of time each collector spends collecting. A few percent is normal. Long pauses show up as tick spikes.
@@ -34,8 +34,8 @@ For a singleplayer world only:
 
 The machine under the server, as WorldAPI sees it. Needs `system:read`.
 
-- **Load average** against the CPU count (dashed). Above it, work queues up.
-- **Host memory:** in use on the machine, and how much the server's process holds.
+- **Load average** against the CPU count (long dashes). Above it, work queues up. In a container, its CPU limit shows too (short dashes).
+- **Host memory:** in use on the machine, and how much the server's process holds. In a container, its memory limit shows too (short dashes).
 - **Disk free** and **Disk left** under the server folder, where the world grows.
 - **Open files:** files and sockets the server holds, against its limit.
 
@@ -62,9 +62,11 @@ What crowds each world's loaded chunks. Needs `server:read`.
 For servers only.
 
 - **Players online** now, and **Players ever**: everyone who has joined at least once.
-- **Online over time**, with the player limit, and each one's **Ping**.
+- **Online over time**, stacked by the world players are in, with the player limit, and each one's **Ping**.
 - **Online now:** world, game mode, coordinates, health and food with a bar each, level, ping, idle time, time played in the range and in all, deaths, and advancements. Coordinates show with `players:private`, or when WorldAPI shows them to everyone.
-- **Every player:** lifetime statistics from the game's own counters: played, last seen, first joined, advancements, deaths, mobs and players killed, hearts lost, blocks mined, diamonds, items crafted, distance traveled, trades, and experience gained. Click a header to sort.
+- **Every player:** lifetime statistics from the game's own counters: played, last seen, first joined, advancements, deaths, mobs and players killed, hearts dealt and lost, blocks mined, diamonds, items crafted, distance traveled, trades, and experience gained. Click a header to sort.
+- **Chat by player:** messages each player sent within the time range. Needs `chat:read`.
+- **New players:** first-time joins.
 
 ## Activity
 
@@ -74,9 +76,9 @@ Counted from WorldAPI's event history since the exporter started, and from the g
 - **Played in this period:** time each player spent online within the dashboard's time range, as a ranked table.
 - **Mobs killed**, **Blocks mined**, and **Distance traveled**, by player.
 - **Deaths by cause** within the time range, with the killer next to the cause when there was one.
-- **Chat by player:** messages each player sent. Needs `chat:read`.
 - **Other plugins' events:** what other plugins share through WorldAPI.
-- **New players:** first-time joins.
+
+The tables of the time range (Played in this period, Deaths by cause, Chat by player, Warnings and errors by source) subtract each counter's value at the start of the range, so they don't lose the first event. When Prometheus has no value there, say the exporter was down, they count from zero and show the lifetime total.
 
 ## Plugins and console
 
